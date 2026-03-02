@@ -1,31 +1,31 @@
 import React from 'react';
-import { AppBar, Toolbar, Typography, Container, Box, Button } from '@mui/material';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import StudentDashboard from './pages/StudentDashboard';
+import CompanyDashboard from './pages/CompanyDashboard';
+import AdminDashboard from './pages/AdminDashboard';
 
 function App() {
   return (
-    <div style={{ backgroundColor: '#f5f5f5', minHeight: '100vh' }}>
-      <AppBar position="static">
-        <Toolbar>
-          <Typography variant="h6">
-            FYP CONNECT
-          </Typography>
-        </Toolbar>
-      </AppBar>
+    <Router>
+      <Routes>
+        {/* Default page (Login) */}
+        <Route path="/" element={<Login />} />
+        
+        {/* Signup page */}
+        <Route path="/signup" element={<Signup />} />
 
-      <Container maxWidth="sm">
-        <Box sx={{ mt: 10, textAlign: 'center', p: 4, backgroundColor: 'white', borderRadius: 2, boxShadow: 3 }}>
-          <Typography variant="h4" color="primary" gutterBottom>
-            Setup Success!
-          </Typography>
-          <Typography variant="body1" sx={{ mb: 3 }}>
-            Mubarak ho! Ab koi error nahi hai aur MUI sahi chal raha hai.
-          </Typography>
-          <Button variant="contained" color="primary">
-            MUI Button Ready
-          </Button>
-        </Box>
-      </Container>
-    </div>
+        {/* Student dashboard */}
+        <Route path="/dashboard" element={<StudentDashboard />} />
+
+        {/* Startup/company dashboard */}
+        <Route path="/company" element={<CompanyDashboard />} />
+
+        {/* Admin dashboard */}
+        <Route path="/admin" element={<AdminDashboard />} />
+      </Routes>
+    </Router>
   );
 }
 
